@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 {
+            color: #1e3a5f;
+        }
+        input, button {
+            padding: 12px;
+            margin: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Management System</h1>
+    <p>Software Development Portfolio</p>
+
+    <input id="name" placeholder="Student Name">
+    <input id="major" placeholder="Major">
+    <button onclick="addStudent()">Add Student</button>
+
+    <input id="search" placeholder="Search students"
+           oninput="searchStudents()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Major</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="students"></tbody>
+    </table>
+</div>
+
+<script>
+    function addStudent() {
+        const name = document.getElementById("name");
+        const major = document.getElementById("major");
+
+        if (!name.value.trim() || !major.value.trim()) {
+            alert("Please complete all fields.");
+            return;
+        }
+
+        const row = document.getElementById("students").insertRow();
+
+        row.insertCell(0).textContent = name.value;
+        row.insertCell(1).textContent = major.value;
+
+        const button = document.createElement("button");
+        button.textContent = "Delete";
+        button.onclick = () => row.remove();
+        row.insertCell(2).appendChild(button);
+
+        name.value = "";
+        major.value = "";
+        searchStudents();
+    }
+
+    function searchStudents() {
+        const query = document.getElementById("search").value.toLowerCase();
+
+        document.querySelectorAll("#students tr").forEach(row => {
+            row.style.display =
+                row.textContent.toLowerCase().includes(query)
+                ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
